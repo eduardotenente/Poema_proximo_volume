@@ -11,3 +11,19 @@ const hora = new Date().getHours();
   }
 
   document.body.style.backgroundImage = `url('${gifFundo}')`;
+
+const audio = document.getElementById("love_me_not");
+const inicio = 13;
+const fim = 640;
+audio.addEventListener("loadedmetadata", () => {
+audio.currentTime = inicio
+function controlarFim() {
+    if (audio.currentTime >= fim) {
+    audio.pause();
+    audio.removeEventListener("timeupdate", controlarFim);
+    }
+}
+audio.addEventListener("timeupdate", controlarFim);
+// Tenta desmutar depois de iniciar
+audio.muted = false;
+});
