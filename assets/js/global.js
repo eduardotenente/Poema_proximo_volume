@@ -9,21 +9,29 @@ gifFundo = "tarde.gif"; // Tarde (12h às 17h59)
 } else {
 gifFundo = "noite.gif"; // Noite (18h às 5h59)
 }
-
 document.body.style.backgroundImage = `url('${gifFundo}')`;
 
+
 const audio = document.getElementById("love_me_not");
+const telaEntrada = document.getElementById("tela-entrada");
+const btnEntrar = document.querySelector("button");
+const poemaConteudo = document.getElementById("poemaConteudo");
 const inicio = 13;
 const fim = 640;
-audio.addEventListener("loadedmetadata", () => {
-audio.currentTime = inicio
+
 function controlarFim() {
     if (audio.currentTime >= fim) {
-    audio.pause();
-    audio.removeEventListener("timeupdate", controlarFim);
+        audio.pause();
+        audio.removeEventListener("timeupdate", controlarFim);
     }
 }
-audio.addEventListener("timeupdate", controlarFim);
-// Tenta desmutar depois de iniciar
-audio.muted = false;
+
+btnEntrar.addEventListener("click", () => {
+    telaEntrada.style.display = "none";
+    poemaConteudo.style.display = "block";
+    audio.currentTime = inicio;
+    audio.addEventListener("timeupdate", controlarFim);
+    audio.play().catch(error => {
+        console.log("Erro ao tocar áudio:", error);
+    });
 });

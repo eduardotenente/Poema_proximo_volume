@@ -19,4 +19,18 @@
     p {
         font-size: 2em;
     }
+
+    @keyframes tracking-in-contract {
+        0% {
+            letter-spacing: 1em;
+            opacity: 0;
+        }
+        40% {
+            
+        }
+        100% {
+            letter-spacing: normal;
+            opacity: 1;
+        }
+    }
 }

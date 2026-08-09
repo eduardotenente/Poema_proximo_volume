@@ -1,4 +1,6 @@
 @import url(global/font/font.css);
 @import url(global/global.css);
 @import url(global/normalize.css);
+@import url(ui/button.css);
+@import url(global/animations.css);
 @import url(mediaquery/desktop.css);
